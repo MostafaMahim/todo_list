@@ -43,6 +43,62 @@ def add_tasks():
     save_tasks(tasks)
     print(f"added: {title}")
 
+
+
+#mark completed task 
+def mark_done(tasks):
+    show_tasks(tasks)
+    if not tasks:
+        return []
+    
+    try:
+        task_number = int(input("Task number to be completed......  "))
+        
+        if task_number < 1:
+            print("Please choose a number from the list")
+            return
+        
+        task = tasks[task_number - 1]
+        task['done'] = True
+        save_tasks(tasks)
+        print(f"Marked as done: {task['title']}")
+        
+        
+        
+    except ValueError:
+        print("Please enter a number.")
+    except IndexError:
+        print("There is no task with that number.")
+        
+    
+#delete a task if you want
+
+def delete_task(tasks):
+    show_tasks(tasks)
+    if not tasks:
+        return []
+    
+    try:
+        number = input("please type a number which one you want to delete")
+        
+        if number < 1:
+            print("please choose a number from the list")
+            return
+        
+        removed = tasks.pop(number)
+        save_tasks(tasks)
+        print(f"deleted: {removed['title']}")
+    
+    except ValueError:
+        print("Please enter a number.")
+    except IndexError:
+        print("There is no task with that number.")
+    
+    
+    
+
+
+
 # ---- Program starts here ----
 tasks = load_tasks()
 
@@ -62,9 +118,9 @@ while True:
     elif choice == "2":
         add_tasks()
     elif choice == "3":
-        print("Coming soon")
+        mark_done(tasks)
     elif choice == "4":
-        print("Coming soon")
+        delete_task(tasks)
     elif choice == "5":
         print("Goodbye!")
         break
